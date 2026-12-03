@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'list.css' %}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header"> 
+
+            <a href="/login" class="logout">Logout</a>
+            <h1>Hello {{ name }},</h1>
+            <h3>You have <I>{{ incomplete_count }}</I> incomplete tasks</h3>    
+
+        </div>
+
+        <div class="search-section">
+            <form action="/list" method="GET">
+                <input type="search" size="40px" name="search">
+                <input type="submit" value="Search">   
+            </form>
+        </div>  
+
+        <a href="/task" class="add-task"><i class="fa-solid fa-plus"></i></i></a>
+
+        <hr>
+
+        {% for i in tasks %}
+
+        <div class="task">
+
+            {% if i.COMPLETE %}
+                <span class="completed-circle"></span>
+                <a href="/update/{{ i.id }}" class="task-name completed-task">
+                    <p>{{ i.TITLE }}</p>
+                </a>
+            {% else %}
+                <span class="incomplete-circle"></span>
+                <a href="/update/{{ i.id }}" class="task-name incomplete-task">
+                    <p>{{ i.TITLE }}</p>
+                </a>
+            {% endif %}
+
+
+                <a href="/delete/{{ i.id }}" class="delete"><p><i class="fa-solid fa-xmark"></i></p></a>
+
+        </div>
+
+        <hr>
+        {% empty %}
+
+        <p class="empty">No tasks available</p>
+
+        {% endfor %}
+        
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Page</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static '/register.css' %}">
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Register</h1>            
+        </div>
+
+        <div class="input-form">
+            <form action="list" method="POST">
+                {% csrf_token %}
+                <label for="">Username</label><br>
+                <input type="text" size="70px" name="uname" required>
+                <br><br>
+                <label for="">Password</label><br>
+                <input type="password" size="70px" name="password" required>
+                <br><br>
+                <label for="">Password Confirmation</label><br>
+                <input type="password" size="70px" name="confirmpassword" required>
+                <br><br>
+                <input type="submit" value="Login">
+
+                <br><br>
+                <p>Already have an account?<a href="login">Login</a></p>
+            </form>
+        </div>
+
+
+    </div>
+    
+
+    
+</body>
+</html>

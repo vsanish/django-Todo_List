@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login page</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static '/login.css' %}">
+</head>
+<body>
+    <div class="container">
+
+        <div class="header">
+            <h1>Login</h1>
+        </div>
+        
+
+        <div class="input-form">
+            <form action="user" method="POST">
+                {% csrf_token %}
+
+                <label for="">Username:</label> <br>
+                <input type="text"  name="name" required>
+                
+                <br><br>
+                <label for="">Password:</label> <br>
+                <input type="password" name="password" required>
+                
+                <br><br>
+                <input type="submit" value="Login">
+                
+                <br><br>
+                <p>Don't have an account?<a href="register">Register</a></p>
+            </form>
+        </div>
+
+    </div>
+</body>
+</html>

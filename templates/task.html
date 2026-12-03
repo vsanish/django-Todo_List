@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'task.css' %}">
+
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="back-section">
+            <a href="list"><p>&leftarrow; Back</p></a>
+        </div>
+            
+        <div class="task-form">
+            <div class="form-content">
+                <form action="task" method="POST">
+            
+                    {% csrf_token %}
+
+                    <label>Title:</label><br>
+                    <input type="text" name="title" required>
+                    <br><br>
+                    <label>Description:</label><br>
+                    <textarea  rows="10"  name="description"></textarea>
+
+                    <br><br>
+
+                    <label>Complete:</label><br>
+                    <input type="checkbox" name="complete">
+
+                    <br><br>
+                    <input type="submit" value="Submit">
+                </form>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    
+
+    
+</body>
+</html>
